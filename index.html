@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>🎀 Regalo especial de tu consultora Mary Kay</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            text-align: center; 
+            background: linear-gradient(135deg, #FCE4EC 0%, #F4A5C7 50%, #D0257E 100%);
+            color: #333333; 
+            padding: 40px 20px;
+            min-height: 100vh;
+            margin: 0;
+        }
+        
+        .contenedor {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(208, 37, 126, 0.2);
+            border: 1px solid rgba(208, 37, 126, 0.1);
+            position: relative;
+        }
+        
+        h1 {
+            color: #D0257E;
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .subtitulo {
+            color: #B80F6A;
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            font-weight: 500;
+        }
+        
+        .numeros { 
+            margin: 40px 0; 
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .numero-btn {
+            font-size: 32px; 
+            font-weight: bold;
+            width: 70px; 
+            height: 70px;
+            border: none; 
+            border-radius: 50%;
+            background: linear-gradient(135deg, #D0257E 0%, #B80F6A 100%);
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(208, 37, 126, 0.3);
+        }
+        
+        .numero-btn:hover:not(:disabled) {
+            transform: scale(1.15);
+            box-shadow: 0 6px 15px rgba(208, 37, 126, 0.5);
+            background: linear-gradient(135deg, #B80F6A 0%, #D0257E 100%);
+        }
+        
+        .numero-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        #resultado {
+            margin-top: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, #FFFFFF 0%, #FFF0F7 100%);
+            border-radius: 15px;
+            display: none;
+            border-left: 5px solid #D0257E;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .mensaje-premio {
+            color: #D0257E;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .cupon {
+            font-size: 32px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            color: #FFFFFF;
+            margin: 20px auto;
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #D0257E 0%, #A01A5C 100%);
+            border-radius: 10px;
+            display: inline-block;
+            box-shadow: 0 4px 10px rgba(208, 37, 126, 0.3);
+            font-family: 'Courier New', monospace;
+        }
+        
+        .detalle-premio {
+            color: #666;
+            font-size: 1.1rem;
+            margin: 20px 0;
+            line-height: 1.5;
+        }
+        
+        .nota {
+            color: #888;
+            font-size: 0.9rem;
+            margin-top: 25px;
+            font-style: italic;
+        }
+        
+        .logo-container {
+            margin-bottom: 30px;
+        }
+        
+        .logo {
+            font-size: 3rem;
+            color: #D0257E;
+            margin-bottom: 10px;
+        }
+        
+        .tagline {
+            color: #B80F6A;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+        
+        .instrucciones {
+            background-color: rgba(248, 165, 194, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            color: #A01A5C;
+            font-size: 1rem;
+        }
+        
+        .advertencia {
+            background-color: rgba(255, 193, 7, 0.15);
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 20px;
+            color: #B80F6A;
+            font-size: 0.9rem;
+            border-left: 4px solid #D0257E;
+        }
+        
+        .contador-admin {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(208, 37, 126, 0.1);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: #B80F6A;
+            display: none; /* Oculto para usuarios normales */
+        }
+        
+        @media (max-width: 600px) {
+            .contenedor {
+                padding: 25px 15px;
+                margin: 10px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .numero-btn {
+                width: 60px;
+                height: 60px;
+                font-size: 28px;
+            }
+            
+            .cupon {
+                font-size: 24px;
+                padding: 12px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <!-- Contador para el administrador (solo visible en consola) -->
+        <div class="contador-admin" id="contadorAdmin">
+            Visitas: <span id="contadorNumero">0</span>
+        </div>
+        
+        <div class="logo-container">
+            <div class="logo">💄</div>
+            <div class="tagline">MARY KAY - BELLEZA QUE TRANSFORMA</div>
+        </div>
+        
+        <p class="subtitulo">TU CONSULTORA LETY TIENE UN DESCUENTO ESPECIAL PARA TI</p>
+      
+        <h1>🎀 ELIGE TU DESCUENTO</h1>
+        
+        <div class="instrucciones">
+            💖 Selecciona uno de los números a continuación para descubrir tu descuento en tus productos Mary Kay
+        </div>
+        
+        <div class="numeros" id="contenedor-numeros">
+            <!-- Los botones se crearán dinámicamente con JavaScript -->
+        </div>
+        
+        <div id="resultado">
+            <!-- El resultado se mostrará aquí -->
+        </div>
+        
+        <div class="advertencia" id="mensaje-cookies" style="display: none;">
+            🔒 Ya has elegido tu descuento anteriormente. 
+            Tu código sigue siendo válido hasta el final de Enero.
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // CONTADOR DE VISITAS - SOLO PARA ADMINISTRADOR
+        // ============================================
+        
+        // Contador de visitas (usando localStorage)
+        let contadorVisitas = localStorage.getItem('contador_visitas_mk') || 0;
+        contadorVisitas++;
+        localStorage.setItem('contador_visitas_mk', contadorVisitas);
+        
+        // Opcional: Mostrar en consola para que tú lo veas
+        console.log(`%c🎀 MARY KAY PROMO - Visitante #${contadorVisitas}`, 
+                   'background: #D0257E; color: white; padding: 5px 10px; border-radius: 5px;');
+        console.log(`Fecha: ${new Date().toLocaleString()}`);
+        
+        // También puedes mostrar un pequeño indicador en la página (opcional)
+        // document.getElementById('contadorNumero').textContent = contadorVisitas;
+        
+        // ============================================
+        // SISTEMA DE PREMIOS Y COOKIES
+        // ============================================
+        
+        // OBJETO CON LOS PREMIOS - ¡Puedes modificar estos valores!
+        const premios = {
+            1: { 
+                codigo: "MKBEAUTY15", 
+                mensaje: "🎀 ¡15% DE DESCUENTO EXCLUSIVO!", 
+                detalle: "Aplicable en toda nuestra línea de productos Mary Kay. Válido hasta el 31 de Enero.",
+                icono: "💋"
+            },
+            2: { 
+                codigo: "MKBEAUTY10", 
+                mensaje: "💄 ¡10% DE DESCUENTO EXCLUSIVO!", 
+                detalle: "Aplicable en toda nuestra línea de productos Mary Kay. Válido hasta el 31 de Enero.",
+                icono: "✨"
+            },
+            3: { 
+                codigo: "MKBEAUTY15", 
+                mensaje: "🎀 ¡15% DE DESCUENTO EXCLUSIVO!", 
+                detalle: "Aplicable en toda nuestra línea de productos Mary Kay. Válido hasta el 31 de Enero.",
+                icono: "💋"
+            },
+            4: { 
+                codigo: "MKBEAUTY10", 
+                mensaje: "💄 ¡10% DE DESCUENTO EXCLUSIVO!", 
+                detalle: "Aplicable en toda nuestra línea de productos Mary Kay. Válido hasta el 31 de Enero.",
+                icono: "✨"
+            },
+            5: { 
+                codigo: "MKBEAUTY15", 
+                mensaje: "🎀 ¡15% DE DESCUENTO EXCLUSIVO!", 
+                detalle: "Aplicable en toda nuestra línea de productos Mary Kay. Válido hasta el 31 de Enero.",
+                icono: "💋"
+            }
+        };
+
+        // ============================================
+        // SISTEMA DE COOKIES PARA BLOQUEAR RE-ENTRADAS
+        // ============================================
+
+        // Función para guardar una cookie
+        function guardarCookie(nombre, valor, dias) {
+            const fecha = new Date();
+            fecha.setTime(fecha.getTime() + (dias * 24 * 60 * 60 * 1000));
+            const expira = "expires=" + fecha.toUTCString();
+            document.cookie = nombre + "=" + valor + ";" + expira + ";path=/;SameSite=Lax";
+            
+            // También guardar en localStorage como respaldo
+            localStorage.setItem(nombre, valor);
+        }
+
+        // Función para leer una cookie
+        function leerCookie(nombre) {
+            // Primero intentar con cookies
+            const nombreEQ = nombre + "=";
+            const cookies = document.cookie.split(';');
+            for(let i = 0; i < cookies.length; i++) {
+                let cookie = cookies[i];
+                while (cookie.charAt(0) == ' ') {
+                    cookie = cookie.substring(1, cookie.length);
+                }
+                if (cookie.indexOf(nombreEQ) == 0) {
+                    return cookie.substring(nombreEQ.length, cookie.length);
+                }
+            }
+            
+            // Si no hay cookie, verificar localStorage
+            const localValue = localStorage.getItem(nombre);
+            if (localValue) {
+                // Si hay en localStorage pero no en cookies, sincronizar
+                guardarCookie(nombre, localValue, 30);
+                return localValue;
+            }
+            
+            return null;
+        }
+
+        // Verificar si ya eligió antes
+        function verificarEleccionPrevia() {
+            const eleccion = leerCookie("marykay_eleccion");
+            const fechaEleccion = leerCookie("marykay_fecha");
+            
+            if (eleccion && fechaEleccion) {
+                return {
+                    numero: eleccion,
+                    fecha: fechaEleccion,
+                    yaEligio: true
+                };
+            }
+            return { yaEligio: false };
+        }
+
+        // Crear los botones numéricos dinámicamente
+        function crearBotonesNumeros() {
+            const contenedor = document.getElementById("contenedor-numeros");
+            contenedor.innerHTML = '';
+            
+            for (let i = 1; i <= 5; i++) {
+                const boton = document.createElement("button");
+                boton.className = "numero-btn";
+                boton.id = "btn-numero-" + i;
+                boton.textContent = i;
+                boton.onclick = () => seleccionarNumero(i);
+                contenedor.appendChild(boton);
+            }
+        }
+
+        // Función principal cuando seleccionan un número
+        function seleccionarNumero(numero) {
+            // 1. Obtener el premio correspondiente
+            const premio = premios[numero];
+            
+            // 2. Guardar en cookies (30 días de validez)
+            guardarCookie("marykay_eleccion", numero, 30);
+            guardarCookie("marykay_fecha", new Date().toLocaleDateString(), 30);
+            guardarCookie("marykay_codigo", premio.codigo, 30);
+            
+            // 3. Registrar la elección en el contador
+            registrarEleccion(numero);
+            
+            // 4. Mostrar el resultado
+            mostrarResultado(premio, numero);
+            
+            // 5. Deshabilitar todos los botones
+            deshabilitarBotones();
+            
+            // 6. Resaltar el botón seleccionado
+            const botonSeleccionado = document.getElementById("btn-numero-" + numero);
+            if (botonSeleccionado) {
+                botonSeleccionado.style.boxShadow = "0 0 0 3px rgba(208, 37, 126, 0.5), 0 6px 15px rgba(208, 37, 126, 0.5)";
+                botonSeleccionado.style.background = "linear-gradient(135deg, #A01A5C 0%, #D0257E 100%)";
+            }
+        }
+
+        // Registrar elección para estadísticas
+        function registrarEleccion(numero) {
+            let elecciones = JSON.parse(localStorage.getItem('marykay_elecciones') || '{}');
+            
+            // Contar por número elegido
+            elecciones[numero] = (elecciones[numero] || 0) + 1;
+            elecciones.total = (elecciones.total || 0) + 1;
+            elecciones.ultima = new Date().toLocaleString();
+            
+            localStorage.setItem('marykay_elecciones', JSON.stringify(elecciones));
+            
+            // Mostrar en consola
+            console.log(`%c📊 ELECCIÓN REGISTRADA: Número ${numero}`, 
+                       'background: #4CAF50; color: white; padding: 5px 10px; border-radius: 5px;');
+            console.log(`Total de elecciones: ${elecciones.total}`);
+            console.log(`Distribución: ${JSON.stringify(elecciones)}`);
+        }
+
+        // Mostrar el resultado en pantalla
+        function mostrarResultado(premio, numero) {
+            const resultadoDiv = document.getElementById("resultado");
+            
+            resultadoDiv.innerHTML = `
+                <h2 class="mensaje-premio">${premio.icono || "🎁"} ${premio.mensaje}</h2>
+                <p>¡Elegiste el número <strong style="color: #D0257E;">${numero}</strong>!</p>
+                <p>Tu código de regalo válido en el mes de ENERO es:</p>
+                <div class="cupon">${premio.codigo}</div>
+                <p class="detalle-premio">${premio.detalle}</p>
+                <div class="nota">
+                    ⭐ Este código es personal e intransferible. 
+                    <br>✨ Válido en tus compras del mes de Enero. 
+                    <br>📅 Válido hasta: <strong>31 de Enero</strong>
+                </div>
+            `;
+            
+            resultadoDiv.style.display = "block";
+            
+            // Animación de aparición
+            resultadoDiv.animate([
+                { transform: 'scale(0.9)', opacity: 0 },
+                { transform: 'scale(1)', opacity: 1 }
+            ], {
+                duration: 500,
+                easing: 'ease-out'
+            });
+        }
+
+        // Mostrar resultado de elección previa
+        function mostrarEleccionPrevia(numero, fecha) {
+            const premio = premios[numero];
+            const resultadoDiv = document.getElementById("resultado");
+            
+            resultadoDiv.innerHTML = `
+                <h2 class="mensaje-premio">${premio.icono || "🔒"} DESCUENTO YA ASIGNADO</h2>
+                <p>Ya elegiste tu regalo el <strong style="color: #D0257E;">${fecha}</strong></p>
+                <p>Tu código asignado fue el número <strong style="color: #D0257E;">${numero}</strong></p>
+                <p>Tu código de regalo sigue siendo:</p>
+                <div class="cupon">${premio.codigo}</div>
+                <p class="detalle-premio">${premio.detalle}</p>
+                <div class="nota">
+                    ⚠️ Ya has utilizado tu elección.
+                    <br>✨ Tu código sigue siendo válido hasta el 31 de Enero.
+                </div>
+            `;
+            
+            resultadoDiv.style.display = "block";
+        }
+
+        // Deshabilitar todos los botones
+        function deshabilitarBotones() {
+            const botones = document.querySelectorAll('.numero-btn');
+            botones.forEach(boton => {
+                boton.disabled = true;
+                boton.style.opacity = "0.6";
+                boton.style.cursor = "not-allowed";
+            });
+        }
+
+        // Inicializar la página
+        function inicializarPagina() {
+            // Verificar si ya eligió antes
+            const eleccionPrevia = verificarEleccionPrevia();
+            
+            if (eleccionPrevia.yaEligio) {
+                // Ya eligió antes - mostrar su elección previa
+                crearBotonesNumeros();
+                deshabilitarBotones();
+                mostrarEleccionPrevia(eleccionPrevia.numero, eleccionPrevia.fecha);
+                
+                // Resaltar el botón que eligió antes
+                const botonPrevio = document.getElementById("btn-numero-" + eleccionPrevia.numero);
+                if (botonPrevio) {
+                    botonPrevio.style.boxShadow = "0 0 0 3px rgba(208, 37, 126, 0.5), 0 6px 15px rgba(208, 37, 126, 0.5)";
+                    botonPrevio.style.background = "linear-gradient(135deg, #A01A5C 0%, #D0257E 100%)";
+                }
+            } else {
+                // Es su primera vez - mostrar botones activos
+                crearBotonesNumeros();           
+            }
+        }
+
+        // Ejecutar cuando la página cargue
+        window.onload = inicializarPagina;
+        
+        // ============================================
+        // FUNCIÓN PARA VER ESTADÍSTICAS (solo para ti)
+        // ============================================
+        
+        // Puedes ejecutar esta función desde la consola del navegador
+        // para ver las estadísticas completas
+        window.mostrarEstadisticasMaryKay = function() {
+            const contador = localStorage.getItem('contador_visitas_mk') || 0;
+            const elecciones = JSON.parse(localStorage.getItem('marykay_elecciones') || '{}');
+            
+            console.log(`%c📈 ESTADÍSTICAS MARY KAY PROMO`, 
+                       'background: #9C27B0; color: white; padding: 10px 15px; border-radius: 5px; font-size: 16px;');
+            console.log(`👥 Total de visitas: ${contador}`);
+            console.log(`🎯 Total de elecciones realizadas: ${elecciones.total || 0}`);
+            console.log(`📊 Distribución por número:`);
+            
+            for (let i = 1; i <= 5; i++) {
+                const cantidad = elecciones[i] || 0;
+                const porcentaje = elecciones.total ? ((cantidad / elecciones.total) * 100).toFixed(1) : 0;
+                console.log(`   Número ${i}: ${cantidad} elecciones (${porcentaje}%)`);
+            }
+            
+            console.log(`🕒 Última elección: ${elecciones.ultima || 'Ninguna'}`);
+            console.log(`📋 Datos completos:`, elecciones);
+        };
+        
+        // Para usar: abre la consola (F12) y escribe: mostrarEstadisticasMaryKay()
+    </script>
+</body>
+</html>
